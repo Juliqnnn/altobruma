@@ -4,19 +4,19 @@
 const TONOS = { cobre: ['Cobre', '#c4551c'], bosque: ['Bosque', '#2f5546'], grafito: ['Grafito', '#434d57'], musgo: ['Musgo', '#475136'], lago: ['Lago', '#264a62'] };
 const TALLAS = ['S', 'M', 'L', 'XL'];
 const PRODUCTOS = [
-  { id: 'mochila-cumbre', img: 'cumbre', tipo: 'mochilas', n: 'Mochila Cumbre 30\u00a0L', p: 89990, tonos: ['cobre', 'bosque', 'grafito'],
+  { id: 'mochila-cumbre', img: 'cumbre', tipo: 'mochilas', n: 'Mochila Cumbre 30\u00a0L', q: 'Trekking y campamento', p: 89990, tonos: ['cobre', 'bosque', 'grafito'],
     d: 'Para una noche fuera o un día largo. El peso queda en la cadera y no en los hombros.', uso: ['portada', '76% 45%'], det: '72% 18%',
     f: [['Capacidad', '30 litros'], ['Peso', '1,1 kg'], ['Tela', 'Nylon con trama antidesgarro'], ['Lluvia', 'Resiste llovizna']],
     c: 'Cinturón acolchado con bolsillos, correas laterales para comprimir y porta bastones. Se limpia con un paño húmedo.' },
-  { id: 'chaqueta-bruma', img: 'bruma', tipo: 'chaquetas', n: 'Chaqueta Bruma', p: 119990, tonos: ['musgo', 'cobre', 'lago'], talla: true,
+  { id: 'chaqueta-bruma', img: 'bruma', tipo: 'chaquetas', n: 'Chaqueta Bruma', q: 'Impermeable con capucha', p: 119990, tonos: ['musgo', 'cobre', 'lago'], talla: true,
     d: 'Impermeable, con capucha que se ajusta y no tapa la vista. Cabe un polar debajo.', uso: ['lluvia', '60% 40%'], det: '50% 8%',
     f: [['Lluvia', 'Impermeable, costuras selladas'], ['Peso', '420 g'], ['Bolsillos', 'Dos de pecho con cierre'], ['Puños', 'Ajustables']],
     c: 'Lávala con agua fría y poco detergente, sin suavizante. Sécala a la sombra y guárdala colgada.' },
-  { id: 'polar-lenga', img: 'lenga', tipo: 'polares', n: 'Polar Lenga', p: 54990, tonos: ['cobre', 'lago', 'musgo'], talla: true,
+  { id: 'polar-lenga', img: 'lenga', tipo: 'polares', n: 'Polar Lenga', q: 'Chiporro con medio cierre', p: 54990, tonos: ['cobre', 'lago', 'musgo'], talla: true,
     d: 'Chiporro grueso y suave, con medio cierre para ventilar cuando empieza la subida.', uso: ['sendero', '50% 45%'], det: '66% 34%',
     f: [['Abrigo', 'Medio, solo o como segunda capa'], ['Peso', '480 g'], ['Bolsillo', 'De pecho, con cierre'], ['Tela', 'Poliéster reciclado']],
     c: 'Lávalo al revés y con agua fría. No uses secadora ni plancha, porque apelmazan el chiporro.' },
-  { id: 'mochila-ruta', img: 'ruta', tipo: 'mochilas', n: 'Mochila Ruta 18\u00a0L', p: 64990, tonos: ['lago', 'musgo', 'cobre'],
+  { id: 'mochila-ruta', img: 'ruta', tipo: 'mochilas', n: 'Mochila Ruta 18\u00a0L', q: 'Ciudad y paseos cortos', p: 64990, tonos: ['lago', 'musgo', 'cobre'],
     d: 'De la pega al cerro. Se enrolla arriba, así que crece cuando la necesitas más grande.', uso: ['sendero', '50% 38%'], det: '60% 12%',
     f: [['Capacidad', '18 litros'], ['Peso', '780 g'], ['Tela', 'Lona encerada'], ['Notebook', 'Hasta 14 pulgadas']],
     c: 'La lona encerada toma marcas con el uso. Límpiala con un paño y agua fría, nunca en lavadora.' },
@@ -86,7 +86,7 @@ function sumado(t) {
 /* Piezas que se repiten */
 const tonos = (p, grupo) => `<div class="tonos" role="radiogroup" aria-label="Color de ${p.n}">${p.tonos.map((t) => `<label style="--c:${TONOS[t][1]}" title="${TONOS[t][0]}"><input type="radio" name="${grupo}-${p.id}" value="${t}" data-tono="${p.id}" aria-label="${TONOS[t][0]}"${tonoDe[p.id] === t ? ' checked' : ''}><i></i></label>`).join('')}</div>`;
 const tarjeta = (p, g) => `<li class="card" data-p="${p.id}"><a class="foto" href="#${p.id}" tabindex="-1" aria-hidden="true"><img src="${foto(p, tonoDe[p.id])}" alt="" width="1024" height="1280"></a>
-  <h3><a href="#${p.id}">${p.n}</a></h3><div class="pie-c"><span>${pesos(p.p)}</span>${tonos(p, g)}</div>
+  <h3><a href="#${p.id}">${p.n}</a></h3><p class="q">${p.q}</p><div class="pie-c"><span>${pesos(p.p)}</span>${tonos(p, g)}</div>
   ${p.talla ? `<button class="agrega" type="button" data-ir="${p.id}" aria-label="Elegir talla de ${p.n}">Elegir talla</button>` : `<button class="agrega" type="button" data-agrega="${p.id}" aria-label="Agregar ${p.n} al carro">Agregar al carro</button>`}</li>`;
 
 /* Vistas */
@@ -204,6 +204,18 @@ addEventListener('scroll', () => { alturas[ruta] = scrollY; barra(); }, { passiv
 addEventListener('hashchange', () => navega());
 const ve = (r) => { porClic = true; if (location.hash === '#' + r) navega(); else location.hash = r; };
 
+/* Cambia la foto cuando la nueva ya está lista, para que no parpadee. */
+function cambiaFoto(img, src) {
+  const n = new Image(); img.dataset.va = src; n.src = src;
+  const pon = () => { if (img.dataset.va === src) img.src = src; };
+  n.decode().then(pon, pon);
+}
+/* Trae los otros colores cuando el puntero se acerca a la tarjeta. */
+document.addEventListener('pointerover', (e) => {
+  const c = e.target.closest('[data-p]'); if (!c || c.dataset.lista) return;
+  c.dataset.lista = 1; const p = prod(c.dataset.p); p.tonos.forEach((t) => { new Image().src = foto(p, t); });
+});
+
 /* Eventos */
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s);
@@ -229,7 +241,7 @@ document.addEventListener('click', (e) => {
 });
 function ver(m) {
   const p = prod(ruta), g = $('.gran'), t = tonoDe[p.id];
-  g.src = m === 'uso' ? `img/${p.uso[0]}.webp` : foto(p, t);
+  cambiaFoto(g, m === 'uso' ? `img/${p.uso[0]}.webp` : foto(p, t));
   g.alt = m === 'uso' ? `${p.n} en uso` : `${p.n}${m === 'det' ? ' de cerca' : ''}, color ${TONOS[t][0].toLowerCase()}`;
   g.style.cssText = m === 'uso' ? `object-position:${p.uso[1]}` : m === 'det' ? `object-position:${p.det};transform:scale(2.1);transform-origin:${p.det}` : '';
   $$('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ver === m));
@@ -240,7 +252,7 @@ document.addEventListener('change', (e) => {
     const p = prod(t.dataset.tono); tonoDe[p.id] = t.value;
     const caja = t.closest('[data-p]');
     if (caja.matches('.ficha')) { $$('.vistas [data-ver=todo] img,.vistas [data-ver=det] img').forEach((i) => (i.src = foto(p, t.value))); $('[data-nt]').textContent = TONOS[t.value][0]; ver($('[data-ver][aria-pressed=true]').dataset.ver === 'det' ? 'det' : 'todo'); }
-    else $('.foto img', caja).src = foto(p, t.value);
+    else cambiaFoto($('.foto img', caja), foto(p, t.value));
   }
   if (t.dataset.talla) {
     const [l] = carro.splice(+t.dataset.talla, 1), igual = carro.find((x) => x.id === l.id && x.tono === l.tono && x.talla === t.value);
