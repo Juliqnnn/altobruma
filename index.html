@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altobruma, ropa y mochilas outdoor (demo)</title>
+<meta name="claude:search" content="Demo web ficticia de una tienda chilena de ropa y mochilas outdoor. Se recorre el catálogo, se abre la ficha de cada producto con colores y tallas, se agregan artículos al carro y se completa un pedido de ejemplo. Portada con foto de montaña, fondo arena, verde bosque y naranja.">
+<meta name="description" content="Demo de Lugar Digital: tienda en línea ficticia de ropa y mochilas outdoor, con catálogo, fichas de producto y carro.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f2b22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='11' fill='%231f2b22'/%3E%3Cpath d='M7 32 20 15l8 11 5-6 12 12M12 39h28' fill='none' stroke='%23ece8e0' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/portada.webp">
+<link rel="preload" as="font" type="font/woff2" href="fuentes/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<button class="saltar" type="button">Saltar al contenido</button>
+<aside class="demo" aria-label="Aviso de demostración"><span>Demo de Lugar Digital · Ejemplo ficticio</span><a href="https://wa.me/56935726919?text=Hola%2C%20vi%20la%20demo%20de%20Altobruma%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así</a></aside>
+
+<header class="nav">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M4 26 19 6l9 12 5-6 15 14M10 34h32"/></svg>Altobruma</a>
+  <nav aria-label="Principal"><a href="#mochilas">Mochilas</a><a href="#chaquetas">Chaquetas</a><a href="#polares">Polares</a><a href="#reparaciones">Reparaciones</a></nav>
+  <button class="abre" type="button" aria-haspopup="dialog">Carro <b data-n>0</b></button>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<div data-vista="inicio">
+  <section class="hero">
+    <img src="img/portada.webp" alt="Persona con chaqueta verde y mochila cobre frente a una laguna y montañas nevadas" width="1264" height="848">
+    <div class="hero-t">
+      <h1>Que el clima no&nbsp;decida por&nbsp;ti</h1>
+      <p>Mochilas y ropa para la lluvia, el viento y la vuelta a casa.</p>
+      <a class="btn" href="#tienda">Ver la temporada</a>
+    </div>
+  </section>
+
+  <section class="w sec">
+    <div class="cab"><h2>Para esta temporada</h2><a class="mas" href="#tienda">Ver todo el catálogo</a></div>
+    <ul class="grilla" data-lista="todo"></ul>
+  </section>
+
+  <section class="salida">
+    <img src="img/sendero.webp" alt="Persona con polar crema y mochila azul en un sendero de otoño" width="928" height="1152" loading="lazy">
+    <div class="salida-t">
+      <h2>Lo que lleva puesto</h2>
+      <p>Polar Lenga para la mañana fría y Mochila Ruta para guardarlo cuando sale el sol.</p>
+      <ul class="juego"></ul>
+      <button class="btn" type="button" data-juego>Agregar los dos, <span></span></button>
+      <p class="nota">El polar va en talla M. Puedes cambiarla en el carro.</p>
+    </div>
+  </section>
+
+  <section class="taller">
+    <img src="img/lluvia.webp" alt="Chaqueta verde con gotas de lluvia en un bosque húmedo" width="928" height="1152" loading="lazy">
+    <div>
+      <h2>Reparamos lo que ya caminó contigo</h2>
+      <p>Un cierre trabado o una costura abierta no son motivo para comprar otra. Nos cuentas qué le pasó y te decimos cuánto cuesta.</p>
+      <dl><div><dt>Cierres y costuras</dt><dd>Desde $9.990</dd></div><div><dt>Envíos</dt><dd>A todo Chile</dd></div><div><dt>Atención</dt><dd>Lunes a sábado, 10:00 a 19:00</dd></div></dl>
+      <a class="btn claro" href="#reparaciones">Calcular mi reparación</a>
+    </div>
+  </section>
+</div>
+
+<div data-vista="tienda" hidden></div>
+<div data-vista="producto" hidden></div>
+
+<div data-vista="reparaciones" hidden>
+  <section class="w sec dos">
+    <div>
+      <h1>Cuéntanos qué se rompió</h1>
+      <p class="baja">Elige la prenda y el problema. El precio sale al tiro y no tienes que haberla comprado aquí.</p>
+      <form id="rep">
+        <fieldset class="ops"><legend>¿Qué es?</legend><div data-rep="pieza"></div></fieldset>
+        <fieldset class="ops"><legend>¿Qué le pasó?</legend><div data-rep="falla"></div></fieldset>
+        <label class="campo" for="rep-nota">Algo más que debamos saber<textarea id="rep-nota" rows="3" maxlength="240" placeholder="Ej: el cierre se salió abajo, al lado izquierdo"></textarea></label>
+      </form>
+    </div>
+    <aside class="ticket" aria-live="polite" id="rep-r"></aside>
+  </section>
+</div>
+
+<div data-vista="envios" hidden>
+  <section class="w sec dos">
+    <div>
+      <h1>Envíos y cambios</h1>
+      <p class="baja">Despachamos a las 16 regiones. Elige la tuya para ver el valor y el plazo.</p>
+      <label class="campo" for="env-region">Región<select id="env-region"></select></label>
+      <p class="env-r" aria-live="polite"></p>
+    </div>
+    <div class="faq">
+      <details open><summary>¿Cuándo es gratis el envío?</summary><p>En pedidos desde $100.000, a cualquier región.</p></details>
+      <details><summary>¿Y si no me queda bien?</summary><p>Tienes 30 días para cambiar la talla o el color, con la prenda sin uso y su etiqueta.</p></details>
+      <details><summary>¿Cómo elijo la talla?</summary><p>En la ficha de cada prenda está la tabla con el contorno de pecho. Si estás entre dos tallas y usas capas debajo, elige la más grande.</p></details>
+      <details><summary>¿Cómo cuido el impermeable?</summary><p>Lávalo con agua fría y poco detergente, sin suavizante. Sécalo a la sombra. Cuando el agua deje de resbalar, toca reimpermeabilizar.</p></details>
+    </div>
+  </section>
+</div>
+
+<div data-vista="pago" hidden></div>
+<div data-vista="listo" hidden></div>
+</main>
+
+<footer>
+  <div class="w pie">
+    <a class="marca" href="#inicio"><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M4 26 19 6l9 12 5-6 15 14M10 34h32"/></svg>Altobruma</a>
+    <nav aria-label="Tienda"><a href="#tienda">Todo el catálogo</a><a href="#mochilas">Mochilas</a><a href="#chaquetas">Chaquetas</a><a href="#polares">Polares</a></nav>
+    <nav aria-label="Ayuda"><a href="#envios">Envíos y cambios</a><a href="#reparaciones">Reparaciones</a><a href="https://www.instagram.com/lugardigital.cl/" target="_blank" rel="noopener">Instagram de Lugar Digital</a></nav>
+    <p>Atención en línea<br>Lunes a sábado, 10:00 a 19:00</p>
+  </div>
+  <p class="w legal">Negocio, precios e imágenes ficticios. Imágenes generadas con IA para esta demo. Desarrollada por <a href="https://lugardigital.cl" target="_blank" rel="noopener">Lugar Digital</a>.</p>
+</footer>
+
+<dialog id="carro" aria-labelledby="carro-t">
+  <div class="carro-c"><h2 id="carro-t">Tu carro</h2><button type="button" class="cierra">Cerrar</button></div>
+  <ul class="lineas"></ul>
+  <div class="cuenta"></div>
+</dialog>
+<p class="sr" id="dice" role="status"></p>
+<script src="app.js" defer></script>
+</body>
+</html>
